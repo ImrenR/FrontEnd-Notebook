@@ -1,5 +1,3 @@
-import axios from 'axios';
-
 // Sample data
 const sampleData = [
   {
@@ -9,7 +7,7 @@ const sampleData = [
     role: "Developer",
     department: "Engineering",
     status: "Active",
-    joinDate: "2023-01-15"
+    joinDate: "2023-01-15",
   },
   {
     id: 2,
@@ -18,7 +16,7 @@ const sampleData = [
     role: "Designer",
     department: "Design",
     status: "Active",
-    joinDate: "2023-02-20"
+    joinDate: "2023-02-20",
   },
   {
     id: 3,
@@ -27,7 +25,7 @@ const sampleData = [
     role: "Manager",
     department: "Management",
     status: "Inactive",
-    joinDate: "2022-11-10"
+    joinDate: "2022-11-10",
   },
   {
     id: 4,
@@ -36,7 +34,7 @@ const sampleData = [
     role: "Developer",
     department: "Engineering",
     status: "Active",
-    joinDate: "2023-03-05"
+    joinDate: "2023-03-05",
   },
   {
     id: 5,
@@ -45,7 +43,7 @@ const sampleData = [
     role: "Analyst",
     department: "Analytics",
     status: "Active",
-    joinDate: "2023-04-12"
+    joinDate: "2023-04-12",
   },
   {
     id: 6,
@@ -54,7 +52,7 @@ const sampleData = [
     role: "Designer",
     department: "Design",
     status: "Inactive",
-    joinDate: "2022-12-01"
+    joinDate: "2022-12-01",
   },
   {
     id: 7,
@@ -63,7 +61,7 @@ const sampleData = [
     role: "Developer",
     department: "Engineering",
     status: "Active",
-    joinDate: "2023-05-18"
+    joinDate: "2023-05-18",
   },
   {
     id: 8,
@@ -72,102 +70,36 @@ const sampleData = [
     role: "Manager",
     department: "Management",
     status: "Active",
-    joinDate: "2023-01-30"
-  }
+    joinDate: "2023-01-30",
+  },
 ];
 
-// Simulate API delay using axios interceptor
-axios.interceptors.request.use(
-  (config) => {
-    // Add delay to simulate network latency
-    return new Promise((resolve) => {
-      setTimeout(() => resolve(config), 800);
-    });
-  },
-  (error) => Promise.reject(error)
-);
+// Simulate API delay
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// Fake API functions using axios
+// Simplified API functions
 export const fetchUsers = async () => {
-  try {
-    const response = await axios.get('/api/users');
-    return response.data;
-  } catch (error) {
-    // Return sample data if API fails (simulating fake API)
-    return sampleData;
-  }
-};
+  await delay(800); // Simulate network delay
 
-export const searchUsers = async (query) => {
-  try {
-    const response = await axios.get(`/api/users/search?q=${encodeURIComponent(query)}`);
-    return response.data;
-  } catch (error) {
-    // Return filtered sample data if API fails
-    if (!query.trim()) return sampleData;
-    
-    return sampleData.filter(user => 
-      user.name.toLowerCase().includes(query.toLowerCase()) ||
-      user.email.toLowerCase().includes(query.toLowerCase()) ||
-      user.role.toLowerCase().includes(query.toLowerCase()) ||
-      user.department.toLowerCase().includes(query.toLowerCase())
-    );
-  }
-};
+  // Simulate random errors for testing (uncomment to test)
+  // if (Math.random() < 0.3) {
+  //   throw new Error("Failed to fetch users from server");
+  // }
 
-export const filterUsers = async (filters) => {
-  try {
-    const response = await axios.post('/api/users/filter', filters);
-    return response.data;
-  } catch (error) {
-    // Return filtered sample data if API fails
-    let filtered = [...sampleData];
-    
-    if (filters.department && filters.department !== 'all') {
-      filtered = filtered.filter(user => user.department === filters.department);
-    }
-    
-    if (filters.status && filters.status !== 'all') {
-      filtered = filtered.filter(user => user.status === filters.status);
-    }
-    
-    if (filters.role && filters.role !== 'all') {
-      filtered = filtered.filter(user => user.role === filters.role);
-    }
-    
-    return filtered;
-  }
+  return sampleData;
 };
 
 export const getDepartments = async () => {
-  try {
-    const response = await axios.get('/api/departments');
-    return response.data;
-  } catch (error) {
-    // Return sample departments if API fails
-    const departments = [...new Set(sampleData.map(user => user.department))];
-    return departments;
-  }
+  await delay(300);
+  return [...new Set(sampleData.map((user) => user.department))];
 };
 
 export const getRoles = async () => {
-  try {
-    const response = await axios.get('/api/roles');
-    return response.data;
-  } catch (error) {
-    // Return sample roles if API fails
-    const roles = [...new Set(sampleData.map(user => user.role))];
-    return roles;
-  }
+  await delay(300);
+  return [...new Set(sampleData.map((user) => user.role))];
 };
 
 export const getStatuses = async () => {
-  try {
-    const response = await axios.get('/api/statuses');
-    return response.data;
-  } catch (error) {
-    // Return sample statuses if API fails
-    const statuses = [...new Set(sampleData.map(user => user.status))];
-    return statuses;
-  }
+  await delay(300);
+  return [...new Set(sampleData.map((user) => user.status))];
 };
